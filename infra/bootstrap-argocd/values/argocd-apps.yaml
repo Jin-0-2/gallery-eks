@@ -16,6 +16,9 @@ applications:
       repoURL: https://github.com/Jin-0-2/gallery-eks.git
       targetRevision: main
       path: k8s/argocd
+      directory:
+        # 이름이 .disabled.yaml로 끝나는 Application 정의는 동기화하지 않는다(일시 중지)
+        exclude: "*.disabled.yaml"
 
     # 자식 Application도 argocd Namespace에 생성된다
     destination:
@@ -28,3 +31,4 @@ applications:
         selfHeal: true
         # 자식 Application이 0개인 상태도 정상으로 동기화한다. 기본값(false)이면 마지막 자식을 삭제하는 동기화를 차단한다
         allowEmpty: true
+        
